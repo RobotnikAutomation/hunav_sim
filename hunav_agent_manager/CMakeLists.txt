@@ -16,6 +16,7 @@ find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(nav2_behavior_tree REQUIRED)
 find_package(behaviortree_cpp REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 
 
 include_directories(
@@ -24,14 +25,14 @@ include_directories(
 )
 
 add_executable(hunav_agent_manager src/agent_manager_node.cpp src/agent_manager.cpp src/time_expired_condition.cpp src/bt_functions.cpp src/bt_node.cpp)
-ament_target_dependencies(hunav_agent_manager rclcpp hunav_msgs people_msgs geometry_msgs visualization_msgs nav2_behavior_tree tf2 tf2_ros behaviortree_cpp)
+ament_target_dependencies(hunav_agent_manager rclcpp hunav_msgs people_msgs geometry_msgs visualization_msgs nav2_behavior_tree tf2 tf2_ros behaviortree_cpp ament_index_cpp)
 
 
 #add_executable(test_agent_manager src/test_agent_manager_node.cpp)
 #ament_target_dependencies(test_agent_manager rclcpp hunav_msgs geometry_msgs tf2_geometry_msgs tf2 tf2_ros)
 
 add_executable(hunav_loader src/hunav_loader.cpp)
-ament_target_dependencies(hunav_loader rclcpp hunav_msgs)
+ament_target_dependencies(hunav_loader rclcpp hunav_msgs ament_index_cpp)
 
 
 # if(BUILD_TESTING)
